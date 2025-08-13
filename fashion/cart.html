@@ -856,7 +856,12 @@ async function buySingleProduct(id) {
         //     headers: { "Content-Type": "application/json" },
         //     body: JSON.stringify({ amount: totalInRupees })
         // });
-const res = await fetch("https://39aac32c0876.ngrok-free.app/create-order", {
+// const res = await fetch("https://39aac32c0876.ngrok-free.app/create-order", {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({ amount: totalInRupees })
+// });
+const res = await fetch("https://fahion.onrender.com/create-order", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ amount: totalInRupees })
@@ -909,11 +914,17 @@ const res = await fetch("https://39aac32c0876.ngrok-free.app/create-order", {
                 //     headers: { "Content-Type": "application/json" },
                 //     body: JSON.stringify({ amount: totalInRupees })
                 // });
-const res = await fetch("https://39aac32c0876.ngrok-free.app/create-order", {
+// const res = await fetch("https://39aac32c0876.ngrok-free.app/create-order", {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({ amount: totalInRupees })
+// });
+const res = await fetch("https://fahion.onrender.com/create-order", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ amount: totalInRupees })
 });
+
 
                 if (!res.ok) {
                     const errorData = await res.json();
