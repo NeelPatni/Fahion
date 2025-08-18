@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
     <link rel="stylesheet" href="assets/vendor/slim-select/slimselect.css">
     <link rel="stylesheet" href="assets/vendor/animate-wow/animate.min.css">
+    
 
     <!-- custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -986,14 +987,12 @@ function addToCart(id) {
   let cart = getCart();
   const found = cart.find(item => item.id === id);
   if (found) {
-    alert("Already added in cart!");
     return;
   }
 
   cart.push({ ...product, qty: 1 });
   saveCart(cart);
   updateHeaderCounts();
-  alert("Added to cart!");
 }
 
 // Add to Wishlist
@@ -1006,9 +1005,7 @@ function addToWishlist(id) {
     wishlist.push(product);
     saveWishlist(wishlist);
     updateHeaderCounts();
-    alert("Added to wishlist!");
   } else {
-    alert("Already in wishlist");
   }
 }
 
@@ -2310,7 +2307,57 @@ updateHeaderCounts();
     </footer>
     <!-- FOOTER SECTION END -->
 
-    
+<style>
+    /* Toast Base */
+.toast {
+  visibility: hidden;
+  min-width: 200px;
+  max-width: 90%; /* Mobile ke liye shrink */
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 10px;
+  padding: 12px 16px;
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: 20px;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.5s, bottom 0.5s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* When active */
+.toast.show {
+  visibility: visible;
+  opacity: 1;
+  bottom: 40px;
+}
+
+/* ✅ Different colors */
+.toast.cart {
+  background: #28a745; /* Green for cart */
+}
+
+.toast.wishlist {
+  background: #e63946; /* Red for wishlist */
+}
+
+/* 🔹 Mobile View */
+@media (max-width: 600px) {
+  .toast {
+    font-size: 13px;
+    padding: 10px 14px;
+    bottom: 15px;
+  }
+  .toast.show {
+    bottom: 30px;
+  }
+}
+
+</style>
 
     <!-- libraries JS -->
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
@@ -2326,6 +2373,36 @@ updateHeaderCounts();
     <!-- custom JS -->
     <script src="assets/js/main.js"></script>
     <script src="assets/js/countdown.js"></script>
+
+
+    <!-- Toast container -->
+    <script>
+        function showToast(message, type) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.className = "toast " + type + " show"; // type = cart / wishlist
+  setTimeout(() => {
+    toast.className = "toast"; // Reset after 3 sec
+  }, 3000);
+}
+
+// Add to cart click
+document.querySelectorAll(".btn-add-cart").forEach(btn => {
+  btn.addEventListener("click", () => {
+    showToast("✅ Added to cart!", "cart");
+  });
+});
+
+// Wishlist click
+document.querySelectorAll(".btn-add-wishlist").forEach(btn => {
+  btn.addEventListener("click", () => {
+    showToast("❤️ Added to wishlist!", "wishlist");
+  });
+});
+
+    </script>
+<div id="toast" class="toast">Added to cart!</div>
+
 </body>
 
 
